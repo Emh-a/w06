@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JavaScript (place before closing </body> tag) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>WS06</title>
+    <style>
+        
+        body { 
+            background-color: rgb(105, 238, 216); 
+            color: rgb(3, 48, 51);
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        h1 { color: rgb(226, 106, 188); }
+
+        
+
+
+        .transition-button {
+            background-color: lightblue;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 20px 0;
+            display: block;
+        }
+        .transition-button:hover {
+            background-color: lightcoral;
+        }
+
+        .animation-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgb(159, 30, 114);
+            position: relative;
+            animation: move 2s infinite alternate;
+            margin: 20px 0;
+        }
+
+        @keyframes move {
+            from { left: 0; }
+            to { left: 100px; }
+        }
+        .pseudo-list li:nth-child(odd) {
+        background-color: lightgray;
+      }
+      
+      .pseudo-list li:nth-child(even) {
+        background-color: white;
+      }
+      
+      .transition-button:hover {
+        background-color: lightcoral;
+      }
+      
+        
+        .filter-image {
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+      }
+      
+      .filter-image:hover {
+        filter: grayscale(0%);
+      }
+      .quote {
+        position: relative;
+        padding-left: 20px;
+        font-style: italic;
+      }
+      
+      .quote::before {
+        content: '“';
+        font-size: 40px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: lightgray;
+      }
+
+    
+
+      .transition-button {
+        background-color: rgb(224, 202, 216);
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      
+      .transition-button:hover {
+        background-color: rgb(125, 97, 178);
+      }
+      
+        
+        .filter-image {
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+      }
+      
+      .filter-image:hover {
+        filter: grayscale(0%);
+      }
+      .quote {
+        position: relative;
+        padding-left: 20px;
+        font-style: italic;
+      }
+      
+      .quote::before {
+        content: '“';
+        font-size: 40px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: lightgray;
+      }
+
+      .grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 10px;
+}
+
+.grid-item {
+  background-color: rgb(194, 45, 127);
+  padding: 20px;
+  text-align: center;
+}
+
+.flex-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.box {
+  background-color: rgb(32, 219, 236);
+  padding: 20px;
+  text-align: center;
+}
+
+.responsive-box {
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .responsive-box {
+    background-color: lightcoral;
+  }
+}
+
+@media (min-width: 601px) {
+  .responsive-box {
+    background-color: lightseagreen;
+  }
+}
+
+.responsive-container {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    
+    .column {
+      flex: 1;
+      padding: 10px;
+    }
+    
+    @media (max-width: 600px) {
+      .column {
+        flex: 100%;
+      }
+    }
+
+    .responsive-image {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .media-query-box {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    @media (max-width: 600px) {
+      .media-query-box {
+        background-color: lightcoral;
+      }
+    }
+    
+    @media (min-width: 601px) {
+      .media-query-box {
+        background-color: lightblue;
+      }
+    }
+
+    .responsive-nav .nav-list {
+      display: flex;
+      list-style: none;
+    }
+    
+    @media (max-width: 600px) {
+      .responsive-nav .nav-list {
+        display: none;
+      }
+    
+      .responsive-nav .menu-toggle {
+        display: block;
+      }
+    }
+    </style>
+
+
+
+</head>
+<body>
+  
+
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+
+        <h1>Emma Haapala</h1>
+    </header>
+<hr>
+</hr>
+    <main>
+        <section>
+            <h2>Minusta</h2>
+            <p>Hi! I´m Emma. I studying cybersecurity at Laurea. At the same time  I´m  also studying healthcare managment at Centria.</p>
+            <img src="Emma.jpg" width="300" alt="Emma">
+        </section>
+<hr>
+</hr>
+        <section>
+        <h2>Hobbies</h2>
+    <ul>
+        <li>Making videos</li>
+        <li>Long walks</li>
+        <li>Camping (in summer) </li>
+<hr>
+</hr>
+        </ul>
+        <a href="https://www.laurea.finna.fi" >Laurea Finna</a>
+        </section>
+    </main>
+
+    <hr>
+
+ <section>
+    <h2>Kurssitiedot</h2>
+    <table>
+      <thead>
+        <tr>
+        <th>Completed Courses</th>
+        <th>Ongoing Courses</th> 
+    </tr>
+    </thead>
+    <tbody>
+      <tr>
+    
+        <td>Digitaalisen palvelun perusteet, 5op</td>
+        <td>Liiketoimintaympäristöt, 5op</td>
+    </tr>
+    <tr>
+        <td>Asiantuntija viestintä ja projektityö, 5op</td>
+        <td>Websivuston kehittäminen, 5op</td>
+    </tr>
+    </tbody>
+    </table>
+    </section>
+<hr>
+</hr>
+        <section>
+         <h2>Ota yhteyttä</h2>
+            <form>
+                <label for="name">Nimi:</label><br>
+                <input type="text" id="name" name="name"><br>
+                <label for="email">Sähköposti:</label><br>
+                <input type="email" id="email" name="email"><br>
+                <input type="submit" value="Lähetä" class="transition-button">
+            </form>
+        </section> 
+        <hr>
+        <section>
+            
+            <h2>Transition</h2>
+            <button class="transition-button">Hover me</button>
+        </section>
+<hr>
+</hr>
+        <section>
+            <h2>Task 2</h2>
+            <div class="animation-box"></div>
+        </section>
+        <hr>
+</hr>
+        <section>
+            <h3>Task 3</h3>
+            <ul class="pseudo-list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+        
+      </ul>
+    
+<hr>
+</hr>
+
+<img src="koira2.jpg" width="300" alt="Sample Image" class="filter-image">
+
+<blockquote class="quote">
+        This is a sample quote.
+      </blockquote>
+        
+        </section>
+<hr>
+</hr>
+
+<section>
+  <h2>Grid Layout</h2>
+  <div class="grid-container">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+</div>
+
+<hr>
+</hr>
+
+  <div class="flex-container">
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+  </div>
+</section>
+
+<hr>
+</hr>
+
+<section>
+  <h2>Responsive Design</h2>
+    <div class="responsive-box">Resize the window to see the effect</div>
+</section>
+<hr>
+</hr>
+
+  
+
+<div class="responsive-container">
+      <div class="column">Column 1</div>
+      <div class="column">Column 2</div>
+    </div>
+<hr>
+</hr>
+
+    <img src="vappu.jpg" alt="Responsive Image" class="responsive-image">
+
+    <hr>
+    
+<section>
+    <div class="media-query-box">Resize the window to see the effect</div>
+</hr>
+</section>   
+<hr>
+</hr>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-4 col-12">Column 1</div>
+    <div class="col-md-4 col-12">Column 2</div>
+    <div class="col-md-4 col-12">Column 3</div>
+  </div>
+</div>
+<hr>
+</hr>
+
+<button class="btn btn-primary">Primary</button>
+<button class="btn btn-secondary">Secondary</button>
+<button class="btn btn-success">Success</button>
+<hr>
+</hr>
+
+<div class="card" style="width: 18rem;">
+  <img src="finnut.jpg" class="card-img-top" alt="Card Image">
+  <div class="card-body">
+    <h5 class="card-title">Card Title</h5>
+    <p class="card-text">This is a simple card example using Bootstrap.</p>
+    <a href="#" class="btn btn-primary">Learn More</a>
+  </div>
+</div>
+<hr>
+<div class="alert alert-warning" role="alert">
+  This is a warning alert—check it out!
+</div>
+
+      
+
+<div id="carouselExample" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="kes.jpg" class="d-block w-100" alt="kesä">
+    </div>
+    <div class="carousel-item">
+      <img src="Luleå.jpg" class="d-block w-100" alt="luleå">
+    </div>
+    <div class="carousel-item">
+      <img src="Powerpark.jpg" class="d-block w-100" alt="powerpark">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+  <footer>
+  <p>Copyright 2025</p>
+</footer>
+
+
+</body>
+</html>
